@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  color: #1e2233;
+  background: linear-gradient(180deg, #4f46e5 0, #7c3aed 240px, #f3f4fb 240px);
+  background-repeat: no-repeat;
+  background-color: #f3f4fb;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
+h1 { margin: 0 0 24px; color: #fff; text-align: center; font-size: 2rem; }
+
+input, select, textarea, button {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #d8dbe8;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+textarea { resize: vertical; }
+
+button {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover { background: #4338ca; }
+button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.danger { background: #fff; color: #b3261e; border-color: #f1c4c1; }
+button.danger:hover { background: #fdecea; }
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(30, 34, 51, 0.08);
+}
+
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+.form > * { min-width: 0; }
+.form input[name="title"], .form label, .form textarea, .form button { grid-column: 1 / -1; }
+.form label { font-size: 0.9rem; color: #626a7f; }
+.form label input { display: block; width: 100%; margin-top: 4px; }
+
+.filters { display: flex; gap: 8px; margin: 20px 0; }
+.filters input { flex: 1; min-width: 0; }
+
+/* The total */
+main > p:has(> strong) {
+  padding: 16px;
+  border-radius: 14px;
+  background: #1e1b4b;
+  color: #fff;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  border-left: 5px solid #6366f1;
+}
+.actions { display: flex; gap: 8px; }
+.muted { color: #6b7287; font-size: 0.9rem; margin-top: 2px; }
+.error { color: #b3261e; background: #fdecea; padding: 10px 12px; border-radius: 10px; }
+
+@media (max-width: 420px) {
+  .form { grid-template-columns: 1fr; }
+  .filters { flex-direction: column; }
+}
