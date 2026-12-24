@@ -20,6 +20,12 @@ test('rejects a negative amount', async () => {
   assert.equal(res.status, 400);
 });
 
+test('rejects notes longer than 500 characters', async () => {
+  const res = await request(app).post(url).send({ title: 'A', amount: 5, notes: 'x'.repeat(501) });
+  assert.equal(res.status, 400);
+  assert.match(res.body.error, /Notes must be at most 500 characters/);
+});
+
 test('rejects an unknown category filter', async () => {
   const res = await request(app).get(`${url}?category=Nope`);
   assert.equal(res.status, 400);
