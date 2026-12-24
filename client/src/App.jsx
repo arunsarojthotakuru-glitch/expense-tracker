@@ -10,6 +10,7 @@ export default function App() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [version, setVersion] = useState(0); // bump to reload the list
+  const [editingExpense, setEditingExpense] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController(); // cancels outdated searches
@@ -48,7 +49,12 @@ export default function App() {
   return (
     <main>
       <h1>Expense Tracker</h1>
-      <ExpenseForm onAdd={(data) => run(() => api.createExpense(data))} />
+      <ExpenseForm
+        onAdd={(data) => run(() => api.createExpense(data))}
+        onEdit={(id, data) => run(() => api.updateExpense(id, data))}
+        isEditing={editingExpense !== null}
+        expense={editingExpense}
+      />
       <div className="filters">
         <input name="search" placeholder="Search by title" aria-label="Search" value={filters.search} onChange={setFilter} />
         <select name="category" aria-label="Filter by category" value={filters.category} onChange={setFilter}>
@@ -63,6 +69,7 @@ export default function App() {
         <ExpenseList
           items={items}
           onDelete={(id) => run(() => api.deleteExpense(id))}
+          onEdit={(id) => setEditingExpense(items.find((item) => item._id === id) || null)}
         />
       )}
     </main>

@@ -41,6 +41,7 @@ button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
 button:disabled { opacity: 0.6; cursor: wait; }
 button.danger { background: #fff; color: #b3261e; border-color: #f1c4c1; }
 button.danger:hover { background: #fdecea; }
+button.secondary { background: #fff; color: #4338ca; border-color: #c7d2fe; }
 
 .card {
   background: #fff;
