@@ -9,6 +9,7 @@ A MERN app that helps students and individuals record daily spending and see whe
 - Search by title and filter by category
 - Delete with confirmation
 - Validation on the client and server, with readable error messages
+- Edit an existing expense
 
 ## Technologies
 
@@ -76,3 +77,4 @@ The initial project code was generated with Claude. Code0 was used for the tasks
 - Category values are duplicated in the client and server
 - No automated frontend tests
 - The setup covers local development, not production deployment
+- Expenses cannot be edited from the UI (the API supports it)
