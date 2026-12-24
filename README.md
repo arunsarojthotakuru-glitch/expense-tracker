@@ -60,11 +60,13 @@ Run `npm test` inside `server`. The database test runs only when `TEST_MONGODB_U
 
 ## AI development experience (Code0)
 
-_Fill in 3 to 5 activities you actually did._
+| Task                      | How Code0 helped                            | What I verified                                             | Outcome                              |
+| ------------------------- | ------------------------------------------- | ----------------------------------------------------------- | ------------------------------------ |
+| Understand error handling | Explained `errors.js` and its status codes  | Compared with the code and found one wrong claim about 404s | Understood the flow and corrected it |
+| Add expense editing       | Updated the React code to use the PATCH API | Edited, saved, refreshed and added an expense               | Editing works                        |
+| Test long notes           | Wrote a test for notes over 500 characters  | Ran `npm test`: 8 passed, 0 failed, 1 skipped               | Test added                           |
 
-| Task | How Code0 helped | What I verified | Outcome |
-| ---- | ---------------- | --------------- | ------- |
-|      |                  |                 |         |
+The initial project code was generated with Claude. Code0 was used for the tasks above.
 
 ## Known limitations
 
